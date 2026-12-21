@@ -34,7 +34,7 @@ cursor is switched off on touch screens.
 
 ## Contact form
 
-`index.html` has a contact form (name, email, optional phone, message) with inline
+`index.html` has a contact form (name, email, phone, message) with inline
 validation in `contact-form.js`. Submissions go straight into a Supabase table -
 no server of your own is needed.
 
@@ -42,7 +42,8 @@ no server of your own is needed.
 2. Open **SQL Editor -> New query**, paste `supabase/schema.sql`, and run it.
    That creates `contact_messages` with row level security: the public key can
    insert a row and nothing else, so nobody can read submissions from the browser.
-3. In **Project Settings -> API**, copy the Project URL and the `anon` public key.
+3. In **Project Settings -> API Keys**, copy the Project URL and the publishable
+   key (or the legacy `anon` public key under "View legacy API keys").
 4. Paste both at the top of `contact-form.js`:
 
 ```js

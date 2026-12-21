@@ -12,8 +12,8 @@
      Create a Supabase project, run supabase/schema.sql in the SQL editor,
      then paste the Project URL and the anon public key here.
      Project Settings -> API -> Project URL / anon public key. */
-  var SUPABASE_URL = '';        // 'https://xxxxxxxxxxxx.supabase.co'
-  var SUPABASE_ANON_KEY = '';   // 'eyJhbGciOiJIUzI1NiIsInR5cCI6...'
+  var SUPABASE_URL = 'https://vdyehpnhaqvcqnexbcuk.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_LcfmdYsmfPDoSx97w2SMKw_NkM_n1C7';
   var TABLE = 'contact_messages';
 
   var form = document.getElementById('contact-form');
@@ -48,7 +48,7 @@
       el: document.getElementById('cf-phone'),
       err: document.getElementById('cf-phone-error'),
       check: function (v) {
-        if (!v) return '';                       // optional
+        if (!v) return 'Please enter your phone number.';
         if (!/^[+()\d][\d\s().-]*$/.test(v)) return 'Use digits, spaces, +, -, ( ) only.';
         var digits = v.replace(/\D/g, '');
         if (digits.length < 7 || digits.length > 15) return 'Enter a phone number with 7 to 15 digits.';

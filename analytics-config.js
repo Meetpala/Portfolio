@@ -16,16 +16,16 @@
 ========================================= */
 window.ANALYTICS_CONFIG = {
   ga4: {
-    measurementId: ''      // 'G-XXXXXXXXXX'
+    measurementId: 'G-TL88RCRJMX'
   },
   clarity: {
     projectId: ''          // 'abcdefghij'
   },
   mixpanel: {
-    token: ''              // '1a2b3c4d5e6f7890'
+    token: '676c11e0da5b7fcb7f1ce377177a039e'
   },
   posthog: {
-    apiKey: '',            // 'phc_xxxxxxxxxxxxxxxx'
+    apiKey: 'phc_rdfX4pxxaeBBVctMX8wfaCz3qHW4NibkuaJMp4EoSip5',
     apiHost: 'https://us.i.posthog.com'   // use https://eu.i.posthog.com for the EU region
   }
 };
