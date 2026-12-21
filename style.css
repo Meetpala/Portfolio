@@ -1097,3 +1097,13 @@ footer {
 
   .hero-image img { animation: none; }
 }
+
+/* Honeypot: off-screen, never focusable, invisible to people */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

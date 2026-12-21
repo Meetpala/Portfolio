@@ -16,6 +16,7 @@
   var SUPABASE_ANON_KEY = 'sb_publishable_LcfmdYsmfPDoSx97w2SMKw_NkM_n1C7';
   var TABLE = 'contact_messages';
 
+  var openedAt = new Date().toISOString();
   var form = document.getElementById('contact-form');
   if (!form) return;
 
@@ -127,7 +128,9 @@
       name: value(fields.name.el),
       email: value(fields.email.el),
       phone: value(fields.phone.el) || null,
-      message: value(fields.message.el)
+      message: value(fields.message.el),
+      hp: (document.getElementById('cf-website') || {}).value || null,
+      opened_at: openedAt
     };
 
     if (!isConfigured()) {
