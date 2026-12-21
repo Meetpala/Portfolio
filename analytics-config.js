@@ -16,7 +16,7 @@
 ========================================= */
 window.ANALYTICS_CONFIG = {
   ga4: {
-    measurementId: ''      // 'G-XXXXXXXXXX'
+    measurementId: 'G-TL88RCRJMX'
   },
   clarity: {
     projectId: ''          // 'abcdefghij'
