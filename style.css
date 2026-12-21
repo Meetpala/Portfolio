@@ -139,7 +139,10 @@ nav {
   transform: scale(1.05);
 }
 
-@media (max-width: 768px) {
+/* Hamburger takes over below 900px so the six links never crowd the logo */
+@media (max-width: 900px) {
+  header { padding: 14px 6%; }
+
   .menu-toggle { display: block; }
 
   .nav-links {
@@ -149,11 +152,20 @@ nav {
     text-align: center;
     background: #020617;
     margin-top: 10px;
+    border-radius: 12px;
+    padding: 6px 0;
+    border: 1px solid rgba(56, 189, 248, 0.12);
   }
 
-  .nav-links li { margin: 15px 0; }
+  .nav-links li { margin: 14px 0; }
 
   .nav-links.active { display: flex; }
+
+  /* The custom cursor is a mouse-only flourish; hide it on touch and small screens */
+  .cursor,
+  .cursor-follower { display: none; }
+
+  body { cursor: auto; }
 }
 
 /* =========================================
@@ -262,6 +274,8 @@ section {
   padding: 80px 10%;
   text-align: center;
   transition: all 0.3s ease;
+  /* keep anchor jumps clear of the sticky header */
+  scroll-margin-top: 84px;
 }
 
 section:hover {
@@ -816,4 +830,270 @@ footer {
 .light-mode #btn-resume:hover {
   background: #0369a1;
   color: white;
+}
+/* =========================================
+   CONTACT FORM
+========================================= */
+.contact-form {
+  max-width: 640px;
+  margin: 45px auto 0;
+  padding: 32px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 4px;
+}
+
+.form-subtitle {
+  font-size: 13.5px;
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #cbd5e1;
+}
+
+.form-field .req { color: #38bdf8; }
+
+.form-field .opt {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #f8fafc;
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-field textarea { resize: vertical; min-height: 96px; }
+
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: #64748b; }
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.form-field input.invalid,
+.form-field textarea.invalid {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+}
+
+.field-error {
+  display: none;
+  font-size: 12.5px;
+  color: #f87171;
+}
+
+.field-error.show { display: block; }
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+#cf-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -10px rgba(56, 189, 248, 0.5);
+  transition: all 0.3s ease;
+}
+
+#cf-submit:hover:not([disabled]) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px -10px rgba(56, 189, 248, 0.8);
+}
+
+#cf-submit[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form-status {
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.form-status.success { color: #4ade80; }
+.form-status.error { color: #f87171; }
+
+/* =========================================
+   RESPONSIVE TUNING (small screens)
+========================================= */
+@media (max-width: 900px) {
+  section { padding: 64px 6%; }
+
+  .hero { min-height: 88vh; padding: 0 6%; }
+
+  .contact-form { margin-top: 38px; }
+}
+
+@media (max-width: 640px) {
+  section { padding: 56px 5%; }
+
+  .logo { font-size: 1.15rem; }
+
+  .hero { min-height: 84vh; padding: 0 5%; }
+
+  .hero-btns {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-btns button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    width: 210px;
+    height: 210px;
+  }
+
+  .experience-card { padding: 22px; }
+
+  .exp-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .projects-container { gap: 18px; }
+
+  .project-card {
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .contact-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .social-icons a {
+    width: 44px;
+    height: 44px;
+    font-size: 19px;
+  }
+
+  .contact-form { padding: 22px 18px; }
+
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+
+  .form-actions { flex-direction: column; align-items: stretch; }
+
+  #cf-submit { justify-content: center; }
+
+  #back-to-top {
+    bottom: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 30px; }
+
+  .skill,
+  .concept {
+    font-size: 13px;
+    padding: 11px 16px;
+  }
+
+  .contact-form { padding: 18px 14px; }
+}
+
+/* =========================================
+   CONTACT FORM - LIGHT MODE
+========================================= */
+.light-mode .contact-form {
+  background: #f1f5f9;
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+.light-mode .form-title { color: #0f172a; }
+.light-mode .form-subtitle { color: #475569; }
+.light-mode .form-field label { color: #334155; }
+.light-mode .form-field .opt { color: #64748b; }
+
+.light-mode .form-field input,
+.light-mode .form-field textarea {
+  background: #fff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.light-mode .form-field input::placeholder,
+.light-mode .form-field textarea::placeholder { color: #94a3b8; }
+
+.light-mode .nav-links {
+  background: #f1f5f9;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .reveal,
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-image img { animation: none; }
 }

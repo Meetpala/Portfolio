@@ -116,13 +116,26 @@ if (localStorage.getItem('theme') === 'light') {
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks   = document.getElementById('nav-links');
 
+function setMenu(open) {
+  navLinks.classList.toggle('active', open);
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
 menuToggle.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
+  setMenu(!navLinks.classList.contains('active'));
+});
+
+// Keyboard access for the toggle (it is a div, not a button)
+menuToggle.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    setMenu(!navLinks.classList.contains('active'));
+  }
 });
 
 // Close menu when a link is clicked
 document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('active'));
+  link.addEventListener('click', () => setMenu(false));
 });
 
 /* ===================================
