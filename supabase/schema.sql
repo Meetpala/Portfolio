@@ -10,7 +10,7 @@ create table if not exists public.contact_messages (
   id         uuid primary key default gen_random_uuid(),
   name       text not null check (char_length(name) between 2 and 80),
   email      text not null check (char_length(email) <= 120 and position('@' in email) > 1),
-  phone      text check (phone is null or char_length(phone) <= 20),
+  phone      text not null check (char_length(phone) between 7 and 20),
   message    text not null check (char_length(message) between 10 and 1000),
   created_at timestamptz not null default now()
 );
@@ -28,6 +28,12 @@ create policy "anon can submit contact form"
   for insert
   to anon
   with check (true);
+
+-- Newer Supabase projects do not hand table privileges to the API
+-- roles automatically, so grant insert explicitly. No select grant is
+-- given: the browser key can write a row and can never read one back.
+grant usage on schema public to anon;
+grant insert on public.contact_messages to anon;
 
 create index if not exists contact_messages_created_at_idx
   on public.contact_messages (created_at desc);
