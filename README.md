@@ -38,6 +38,29 @@ cursor is switched off on touch screens.
 validation in `contact-form.js`. Submissions go straight into a Supabase table -
 no server of your own is needed.
 
+### Device fingerprint
+
+`contact-form.js` loads FingerprintJS v4 after the page and sends its
+`visitorId` with each submission as `visitor_id`, so two messages from the same
+browser can be spotted in the table. If the library is blocked, slow (2.5s cap)
+or throws, the message is still sent, just without the id.
+
+On a project whose table already exists, run this once in the Supabase SQL
+editor:
+
+```sql
+alter table public.contact_messages add column if not exists visitor_id text;
+```
+
+FingerprintJS v4 is licensed under the Business Source Licence 1.1, not MIT:
+production use needs a commercial licence from FingerprintJS, Inc. ThumbmarkJS
+(MIT) does the same job if that matters here.
+
+### Privacy note
+
+The footer tells visitors the site uses analytics and a device fingerprint,
+that nothing is sold, and how to get in touch.
+
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor -> New query**, paste `supabase/schema.sql`, and run it.
    That creates `contact_messages` with row level security: the public key can

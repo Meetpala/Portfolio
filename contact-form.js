@@ -24,6 +24,50 @@
   var submitBtn = document.getElementById('cf-submit');
   var touched = false;
 
+  /* ---------- DEVICE FINGERPRINT ----------
+     FingerprintJS v4 gives this browser a stable visitor id, so two
+     messages from the same device can be spotted in the Supabase table.
+     It is loaded on its own, after the page, with a hard time limit: if the
+     CDN is slow, blocked, or the library throws, the form still sends, just
+     without an id.
+     Licence note: FingerprintJS v4 ships under the Business Source Licence
+     1.1 (production use needs a commercial licence from FingerprintJS,
+     Inc.), not MIT. ThumbmarkJS (MIT) does the same job if you would rather
+     not ship a BSL library. */
+  var FINGERPRINT_SRC = 'https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@4/dist/fp.min.js';
+  var FINGERPRINT_TIMEOUT_MS = 2500;
+  var visitorId = null;
+
+  (function startFingerprint() {
+    var settled = false;
+    var timer = setTimeout(function () { settled = true; }, FINGERPRINT_TIMEOUT_MS);
+
+    function done(id) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      visitorId = id || null;
+    }
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = FINGERPRINT_SRC;
+    script.onload = function () {
+      try {
+        if (!window.FingerprintJS || !window.FingerprintJS.load) return done(null);
+        window.FingerprintJS.load()
+          .then(function (agent) { return agent.get(); })
+          .then(function (result) { done(result && result.visitorId); })
+          .catch(function () { done(null); });
+      } catch (err) {
+        done(null);
+      }
+    };
+    script.onerror = function () { done(null); };
+    document.head.appendChild(script);
+  })();
+
+
   var fields = {
     name: {
       el: document.getElementById('cf-name'),
@@ -133,6 +177,8 @@
       opened_at: openedAt
     };
 
+    if (visitorId) payload.visitor_id = visitorId;
+
     if (!isConfigured()) {
       setStatus('The form is not connected to a database yet. Please email me directly for now.', 'error');
       if (window.trackEvent) window.trackEvent('contact_form_submit', { status: 'not_configured' });
@@ -143,18 +189,38 @@
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
 
-    fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + TABLE, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON_KEY.trim(),
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY.trim(),
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify(payload)
-    })
+    function insert(body) {
+      return fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + TABLE, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY.trim(),
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY.trim(),
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(body)
+      });
+    }
+
+    insert(payload)
       .then(function (response) {
-        if (!response.ok) throw new Error('HTTP ' + response.status);
+        if (response.ok) return response;
+        // visitor_id is added by the migration in supabase/schema.sql. Until
+        // that has been run the insert is rejected, so retry once without it
+        // rather than losing the message.
+        if (response.status === 400 && payload.visitor_id) {
+          return response.text().then(function (text) {
+            if (text.indexOf('visitor_id') === -1) throw new Error('HTTP 400');
+            delete payload.visitor_id;
+            return insert(payload).then(function (retry) {
+              if (!retry.ok) throw new Error('HTTP ' + retry.status);
+              return retry;
+            });
+          });
+        }
+        throw new Error('HTTP ' + response.status);
+      })
+      .then(function () {
         form.reset();
         touched = false;
         Object.keys(fields).forEach(function (key) {
