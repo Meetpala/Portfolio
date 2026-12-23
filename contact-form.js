@@ -25,16 +25,15 @@
   var touched = false;
 
   /* ---------- DEVICE FINGERPRINT ----------
-     FingerprintJS v4 gives this browser a stable visitor id, so two
-     messages from the same device can be spotted in the Supabase table.
-     It is loaded on its own, after the page, with a hard time limit: if the
-     CDN is slow, blocked, or the library throws, the form still sends, just
-     without an id.
-     Licence note: FingerprintJS v4 ships under the Business Source Licence
-     1.1 (production use needs a commercial licence from FingerprintJS,
-     Inc.), not MIT. ThumbmarkJS (MIT) does the same job if you would rather
-     not ship a BSL library. */
-  var FINGERPRINT_SRC = 'https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@4/dist/fp.min.js';
+     ThumbmarkJS (MIT) hashes a few browser signals into a stable id, so two
+     messages from the same device can be spotted in the Supabase table. It is
+     loaded on its own, after the page, with a hard time limit: if the CDN is
+     slow, blocked, or the library throws, the form still sends, just without
+     an id.
+     It replaced FingerprintJS v4, which was the first pick but ships under the
+     Business Source Licence 1.1 with no extra use grant, so production use
+     needed a paid licence. Do not swap back without checking that. */
+  var FINGERPRINT_SRC = 'https://cdn.jsdelivr.net/npm/@thumbmarkjs/thumbmarkjs/dist/thumbmark.umd.js';
   var FINGERPRINT_TIMEOUT_MS = 2500;
   var visitorId = null;
 
@@ -54,10 +53,13 @@
     script.src = FINGERPRINT_SRC;
     script.onload = function () {
       try {
-        if (!window.FingerprintJS || !window.FingerprintJS.load) return done(null);
-        window.FingerprintJS.load()
-          .then(function (agent) { return agent.get(); })
-          .then(function (result) { done(result && result.visitorId); })
+        var tm = window.ThumbmarkJS;
+        if (!tm || !tm.Thumbmark) return done(null);
+        // logging and collect_beacon are opt-out telemetry in this library;
+        // both stay off so nothing leaves the visitor's browser but the id.
+        new tm.Thumbmark({ logging: false, collect_beacon: false })
+          .get()
+          .then(function (result) { done(result && result.thumbmark); })
           .catch(function () { done(null); });
       } catch (err) {
         done(null);
@@ -66,7 +68,6 @@
     script.onerror = function () { done(null); };
     document.head.appendChild(script);
   })();
-
 
   var fields = {
     name: {

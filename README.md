@@ -40,8 +40,8 @@ no server of your own is needed.
 
 ### Device fingerprint
 
-`contact-form.js` loads FingerprintJS v4 after the page and sends its
-`visitorId` with each submission as `visitor_id`, so two messages from the same
+`contact-form.js` loads ThumbmarkJS after the page and sends its fingerprint
+hash with each submission as `visitor_id`, so two messages from the same
 browser can be spotted in the table. If the library is blocked, slow (2.5s cap)
 or throws, the message is still sent, just without the id.
 
@@ -52,9 +52,12 @@ editor:
 alter table public.contact_messages add column if not exists visitor_id text;
 ```
 
-FingerprintJS v4 is licensed under the Business Source Licence 1.1, not MIT:
-production use needs a commercial licence from FingerprintJS, Inc. ThumbmarkJS
-(MIT) does the same job if that matters here.
+ThumbmarkJS is MIT and commercially usable. The first version of this used
+FingerprintJS v4, which looks open source but ships under the Business Source
+Licence 1.1 with no extra use grant: production use needs a paid licence from
+FingerprintJS, Inc. It was swapped out for that reason. If anyone wants to go
+back, check the licence first; the field name stays `visitor_id` either way, so
+the database does not change.
 
 ### Privacy note
 
