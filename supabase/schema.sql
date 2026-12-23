@@ -12,8 +12,16 @@ create table if not exists public.contact_messages (
   email      text not null check (char_length(email) <= 120 and position('@' in email) > 1),
   phone      text not null check (char_length(phone) between 7 and 20),
   message    text not null check (char_length(message) between 10 and 1000),
+  visitor_id text,
   created_at timestamptz not null default now()
 );
+
+-- Device fingerprint from contact-form.js (FingerprintJS visitorId). Two
+-- messages from the same browser share a value here. Null is fine: the form
+-- sends without it when the library is blocked or slow.
+-- Table already created from an earlier version of this file? Run just this:
+alter table public.contact_messages
+  add column if not exists visitor_id text;
 
 alter table public.contact_messages enable row level security;
 
@@ -37,3 +45,6 @@ grant insert on public.contact_messages to anon;
 
 create index if not exists contact_messages_created_at_idx
   on public.contact_messages (created_at desc);
+
+create index if not exists contact_messages_visitor_id_idx
+  on public.contact_messages (visitor_id);

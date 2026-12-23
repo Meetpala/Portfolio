@@ -19,7 +19,11 @@ window.ANALYTICS_CONFIG = {
     measurementId: 'G-TL88RCRJMX'
   },
   clarity: {
-    projectId: ''          // 'abcdefghij'
+    // Paste the Clarity Project ID here: 10 characters, like 'abcdefghij'.
+    // Find it at clarity.microsoft.com -> your project -> Settings ->
+    // Overview -> Project ID (or in the setup snippet Clarity shows you).
+    // Leave it empty and no Clarity script is loaded at all.
+    projectId: ''
   },
   mixpanel: {
     token: '676c11e0da5b7fcb7f1ce377177a039e'

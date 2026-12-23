@@ -670,6 +670,29 @@ footer {
   border-top: 1px solid rgba(56, 189, 248, 0.08);
 }
 
+footer .footer-note {
+  max-width: 620px;
+  margin: 8px auto 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+footer .footer-note a {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+footer .footer-note a:hover {
+  color: #38bdf8;
+}
+
+@media (max-width: 640px) {
+  footer .footer-note {
+    padding: 0 44px;
+  }
+}
+
 /* =========================================
    CUSTOM CURSOR
 ========================================= */
