@@ -31,6 +31,85 @@
   <meta name="twitter:description"
     content="Meet Pala Soni – Software Developer & AI/ML Enthusiast. View projects, skills, and get in touch.">
   <meta name="twitter:image" content="https://meetpala.netlify.app/og-image.png">
+  <!-- Structured data: tells Google the page is his profile, with the same name, title and image as the tags above -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://meetpala.netlify.app/#person",
+          "name": "Meet Pala Soni",
+          "alternateName": "Meet Pala",
+          "url": "https://meetpala.netlify.app/",
+          "image": "https://meetpala.netlify.app/meet_pala_stylish.jpeg",
+          "description": "Passionate developer interested in building web applications, AI solutions and solving real world problems with technology.",
+          "jobTitle": "AI/ML Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Stridely Solutions"
+          },
+          "workLocation": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Ahmedabad",
+              "addressCountry": "IN"
+            }
+          },
+          "email": "mailto:itsmeetu09@gmail.com",
+          "sameAs": [
+            "https://github.com/Meetpala",
+            "https://linkedin.com/in/meet-pala/"
+          ],
+          "knowsAbout": [
+            "Web development",
+            "Artificial intelligence",
+            "Machine learning",
+            "Agentic AI",
+            "DevOps",
+            "Docker",
+            "Kubernetes",
+            "Amazon Web Services",
+            "Apache Kafka",
+            "Jenkins",
+            "Python",
+            "Java",
+            "JavaScript",
+            "Data analytics",
+            "ETL",
+            "Azure AI Foundry"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://meetpala.netlify.app/#website",
+          "url": "https://meetpala.netlify.app/",
+          "name": "Meet Pala",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://meetpala.netlify.app/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://meetpala.netlify.app/#profilepage",
+          "url": "https://meetpala.netlify.app/",
+          "name": "Meet Pala | Software Developer & AI/ML Enthusiast",
+          "description": "Meet Pala Soni – Software Developer & AI/ML Enthusiast. View projects, skills, and get in touch.",
+          "isPartOf": { "@id": "https://meetpala.netlify.app/#website" },
+          "about": { "@id": "https://meetpala.netlify.app/#person" },
+          "mainEntity": { "@id": "https://meetpala.netlify.app/#person" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://meetpala.netlify.app/og-image.png",
+            "width": 1200,
+            "height": 630
+          },
+          "inLanguage": "en"
+        }
+      ]
+    }
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -308,7 +387,7 @@
       </div>
 
       <div class="form-field">
-        <label for="cf-phone">Phone</label>
+        <label for="cf-phone">Phone <span class="req">*</span></label>
         <input id="cf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="20" required aria-required="true">
         <p class="field-error" id="cf-phone-error" role="alert"></p>
       </div>
