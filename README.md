@@ -1,28 +1,34 @@
 # Meet Pala Soni - Portfolio
 
-Welcome to my personal portfolio repository! This project is a static website built using HTML, CSS, and JavaScript. It showcases my skills, experience, and projects as a Software Developer and AI/ML enthusiast.
+My personal portfolio: a static site in plain HTML, CSS and JavaScript, with a contact form that writes to Supabase. It covers my skills, experience and projects as a software developer working on AI/ML and DevOps.
 
-## Live Website
-You can view the live portfolio here: [Insert your GitHub Pages Link Here]
+**Live: https://meetpala.netlify.app**
+
+## What is in here
+- `index.html` - the page itself
+- `style.css`, `script.js` - layout, dark/light toggle, animations
+- `contact-form.js`, `supabase/schema.sql` - the contact form and the table behind it
+- `analytics-config.js`, `analytics.js` - GA4, Clarity, Mixpanel and PostHog, each one off until its ID is filled in
+- `og-image.png`, `favicon.ico`, `apple-touch-icon.png` - link preview and icons
 
 ## Technologies Used
 - HTML5
-- CSS3 (Custom styles, responsive design)
+- CSS3 (custom styles, responsive from 360px up)
 - Vanilla JavaScript
-- FontAwesome (Icons)
+- Font Awesome (icons)
+- Supabase (contact form storage)
 
 ## Setup / Installation
-Since this is a static website, no complex setup is required.
-1. Clone the repository: `git clone https://github.com/Meetpala/Portfolio.git`
-2. Open `index.html` in any modern web browser.
+No build step. Either open `index.html` in a browser, or serve the folder:
+
+```
+git clone https://github.com/Meetpala/Portfolio.git
+cd Portfolio
+python3 -m http.server
+```
 
 ## Hosting
-This project is designed to be easily hosted on **GitHub Pages**.
-To host it yourself:
-1. Go to your repository settings on GitHub.
-2. Navigate to the **Pages** section.
-3. Select the `main` branch as the source and save.
-4. Your site will be live in a few minutes!
+Deployed on **Netlify** from the `main` branch of this repository, so a push to `main` goes live within a minute. The link preview image and the icons are referenced with absolute URLs, so they only resolve on the deployed site, not when you open the file locally.
 
 ---
 
@@ -37,6 +43,27 @@ cursor is switched off on touch screens.
 `index.html` has a contact form (name, email, phone, message) with inline
 validation in `contact-form.js`. Submissions go straight into a Supabase table -
 no server of your own is needed.
+
+## Set up the contact form
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor -> New query**, paste `supabase/schema.sql`, and run it.
+   That creates `contact_messages` with row level security: the public key can
+   insert a row and nothing else, so nobody can read submissions from the browser.
+3. In **Project Settings -> API Keys**, copy the Project URL and the publishable
+   key (or the legacy `anon` public key under "View legacy API keys").
+4. Paste both at the top of `contact-form.js`:
+
+```js
+var SUPABASE_URL = 'https://xxxxxxxxxxxx.supabase.co';
+var SUPABASE_ANON_KEY = 'eyJhbGciOi...';
+```
+
+Until those are filled in, the form validates normally and tells the visitor the
+form is not connected yet - it never fakes a success.
+
+Read submissions in the Supabase dashboard's Table Editor, or with the service
+role key from a script.
 
 ### Device fingerprint
 
@@ -63,25 +90,6 @@ the database does not change.
 
 The footer tells visitors the site uses analytics and a device fingerprint,
 that nothing is sold, and how to get in touch.
-
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor -> New query**, paste `supabase/schema.sql`, and run it.
-   That creates `contact_messages` with row level security: the public key can
-   insert a row and nothing else, so nobody can read submissions from the browser.
-3. In **Project Settings -> API Keys**, copy the Project URL and the publishable
-   key (or the legacy `anon` public key under "View legacy API keys").
-4. Paste both at the top of `contact-form.js`:
-
-```js
-var SUPABASE_URL = 'https://xxxxxxxxxxxx.supabase.co';
-var SUPABASE_ANON_KEY = 'eyJhbGciOi...';
-```
-
-Until those are filled in, the form validates normally and tells the visitor the
-form is not connected yet - it never fakes a success.
-
-Read submissions in the Supabase dashboard's Table Editor, or with the service
-role key from a script.
 
 ## Analytics
 
