@@ -854,6 +854,57 @@ footer .footer-note a:hover {
   background: #0369a1;
   color: white;
 }
+
+/* The accent colours above were picked for the dark background. On the light
+   one the same hues drop to 1.5-2.6:1 against their surfaces, so the badge
+   text, the card buttons, the required asterisk, the footer link and the form
+   messages become hard to read. These keep the same hue family, darkened, and
+   the hero gradient one step deeper. */
+.light-mode .hero span {
+  color: #0369a1;
+}
+
+.light-mode #typed-name {
+  background: linear-gradient(90deg, #0284c7, #4f46e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.light-mode .exp-date {
+  color: #075985;
+}
+
+.light-mode .card-btn {
+  color: #075985;
+}
+
+.light-mode .card-btn-live {
+  color: #3730a3;
+}
+
+.light-mode .form-field .req {
+  color: #075985;
+}
+
+.light-mode footer .footer-note {
+  color: #475569;
+}
+
+.light-mode footer .footer-note a {
+  color: #0369a1;
+}
+
+.light-mode .field-error {
+  color: #b91c1c;
+}
+
+.light-mode .form-status.success {
+  color: #15803d;
+}
+
+.light-mode .form-status.error {
+  color: #b91c1c;
+}
 /* =========================================
    CONTACT FORM
 ========================================= */
