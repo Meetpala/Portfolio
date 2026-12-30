@@ -1,0 +1,54 @@
+name: Keep the Supabase project awake
+
+# The portfolio's contact form writes to a Supabase free-plan project
+# (meetpala-portfolio). Free projects pause after about a week of low database
+# activity, which would break the form until someone resumes the project by
+# hand. One small request a day counts as activity and keeps it running.
+#
+# This job does not write anything: it asks for a row, the publishable key is
+# not allowed to read rows, and that 401 refusal is itself the database request
+# that keeps the project awake.
+#
+# GitHub disables scheduled workflows in a public repository after 60 days with
+# no repository activity. If this stops running, the project is back at risk of
+# pausing; any push to the repo re-enables the schedule.
+
+on:
+  schedule:
+    # Once a day, off the hour so it does not collide with everyone else's cron.
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: One request to contact_messages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the REST API for a row we are not allowed to read
+        env:
+          SUPABASE_URL: https://vdyehpnhaqvcqnexbcuk.supabase.co
+          # The same publishable key the contact form uses. It can insert rows
+          # and nothing else, so it is public by design and needs no secret.
+          SUPABASE_KEY: sb_publishable_LcfmdYsmfPDoSx97w2SMKw_NkM_n1C7
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}" \
+            "${SUPABASE_URL}/rest/v1/contact_messages?select=id&limit=1")
+          echo "REST API answered with HTTP ${status}"
+          case "${status}" in
+            401|403)
+              echo "Permission denied as expected - the project is awake."
+              ;;
+            200)
+              echo "Readable with the publishable key; the project is awake. Worth checking the table's row-level security."
+              ;;
+            *)
+              echo "::error::Unexpected HTTP ${status}. The project may be paused or unreachable - check the Supabase dashboard."
+              exit 1
+              ;;
+          esac
